@@ -23,6 +23,14 @@ struct Point
 class Grid
 {
 public:
+
+    bool same_cells(const Grid& other) const
+    {
+        return width_ == other.width_ &&
+            height_ == other.height_ &&
+            cells_ == other.cells_;
+    }
+    
     int width() const
     {
         return width_;

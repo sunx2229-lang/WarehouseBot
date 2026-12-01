@@ -23,6 +23,7 @@ add_library(warehouse_jps_planner SHARED
     src/jps_planner.cpp
     src/jps.cpp
     src/astar.cpp
+    src/jps_indexed.cpp
 )
 
 target_include_directories(warehouse_jps_planner

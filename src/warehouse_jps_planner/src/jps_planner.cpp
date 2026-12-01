@@ -12,7 +12,7 @@
 #include "nav2_costmap_2d/cost_values.hpp"
 #include "pluginlib/class_list_macros.hpp"
 
-#include "warehouse_jps_planner/jps.hpp"
+#include "warehouse_jps_planner/straight_index.hpp"
 
 namespace warehouse_jps_planner
 {
@@ -61,6 +61,15 @@ public:
 
         blocked_cost_ = static_cast<int>(threshold);
 
+        const auto index_param =
+            name_ + ".use_direction_index";
+
+        if (!node->has_parameter(index_param))
+            node->declare_parameter<bool>(index_param, false);
+
+        use_direction_index_ =
+            node->get_parameter(index_param).as_bool();
+
         RCLCPP_INFO(
             logger_,
             "JPS configured: frame=%s blocked_cost=%d",
@@ -70,6 +79,9 @@ public:
 
     void cleanup() override
     {
+        std::lock_guard<std::mutex> lock(index_mutex_);
+
+        index_.reset();
         costmap_ = nullptr;
         costmap_ros_.reset();
         clock_.reset();
@@ -179,7 +191,7 @@ public:
 
         } // 离开作用域后自动释放地图锁
 
-        auto search_begin = Clock::now();
+
 
         // 3. 构造 JPS 起点和终点
         Point s{
@@ -202,9 +214,47 @@ public:
         }
 
         // 4. 调用自主开发的 JPS 算法
-        SearchResult result = jps(*snapshot, s, g);
+        std::unique_lock<std::mutex> lock(index_mutex_);
+
+        auto index_begin = Clock::now();
+
+        const char* index_mode = "DISABLED";
+
+        if (use_direction_index_)
+        {
+            if (index_ &&
+                index_->grid().same_cells(*snapshot))
+            {
+                index_mode = "REUSE";
+            }
+            else
+            {
+                index_ = std::make_unique<StraightIndex>(
+                    *snapshot);
+
+                index_mode = "REBUILD";
+            }
+        }
+
+        double index_ms =
+            std::chrono::duration<double, std::milli>(
+                Clock::now() - index_begin).count();
+
+        auto search_begin = Clock::now();
+
+        SearchResult result = use_direction_index_
+            ? jps_indexed(*index_, s, g)
+            : jps(*snapshot, s, g);
 
         auto search_end = Clock::now();
+
+        lock.unlock();
+
+        RCLCPP_INFO(
+            logger_,
+            "JPS INDEX | mode=%s | index=%.4f ms",
+            index_mode,
+            index_ms);
 
         if (!result.success || result.path.empty())
         {
@@ -332,6 +382,12 @@ private:
     nav2_costmap_2d::Costmap2D* costmap_ = nullptr;
 
     int blocked_cost_ = 253;
+
+    bool use_direction_index_ = false;
+
+    std::mutex index_mutex_;
+
+    std::unique_ptr<StraightIndex> index_;
 
     rclcpp::Logger logger_ =
         rclcpp::get_logger("warehouse_jps_planner");
