@@ -2,6 +2,8 @@
 
 基于 ROS2 Humble 与 Gazebo 的自主仓储配送机器人系统。
 
+![WarehouseBot Demo](docs/images/demo.png)
+
 ## 1. 项目简介
 
 WarehouseBot 是一个面向室内仓储物流场景的移动机器人仿真项目，实现了从机器人建模、底盘控制、传感器融合、自主建图定位、路径规划到配送任务调度的完整机器人软件系统。
@@ -22,6 +24,10 @@ WarehouseBot 是一个面向室内仓储物流场景的移动机器人仿真项�
 - FIFO 多订单调度、任务取消、超时与异常恢复。
 - Tkinter 可视化配送控制面板。
 - 基于生命周期状态检测的全系统统一启动。
+
+## 系统架构
+
+![System Architecture](docs/images/system_architecture.svg)
 
 ## 3. 技术栈
 
@@ -58,6 +64,10 @@ WarehouseBot 是一个面向室内仓储物流场景的移动机器人仿真项�
 
 该方法保持原始 JPS 的搜索规则及最短路径代价一致性。
 
+## Indexed-JPS 优化机制
+
+![JPS Mechanism](docs/images/jps_mechanism.svg)
+
 ## 6. 实验结果
 
 测试环境：Intel/AMD x86-64 笔记本平台、WSL2 Ubuntu 22.04、C++17、GCC -O3。
@@ -74,6 +84,10 @@ WarehouseBot 是一个面向室内仓储物流场景的移动机器人仿真项�
 - 相比 A* 的配对中位搜索加速比为 2.063 倍。
 - 相比 Original-JPS 的配对中位搜索加速比为 3.279 倍。
 - 相比 A* 的扩展节点数量减少 99.02%。
+
+## 算法性能
+
+![Planner Performance](docs/images/planner_performance.svg)
 
 上述数据为离线搜索性能，不包含索引构建、ROS2 通信和完整 Nav2 规划流程开销。
 

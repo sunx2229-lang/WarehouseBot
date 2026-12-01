@@ -1,0 +1,66 @@
+
+digraph JPS {
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.35,
+        nodesep=0.65,
+        ranksep=0.45,
+        fontname="DejaVu Sans",
+        label="Goal-Independent Directional Index",
+        fontsize=22,
+        labelloc=t
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="DejaVu Sans",
+        fontsize=11,
+        color="#94A3B8",
+        margin="0.25,0.15"
+    ];
+
+    edge [
+        color="#64748B",
+        fontname="DejaVu Sans",
+        fontsize=10
+    ];
+
+    subgraph cluster_original {
+
+        label="Original-JPS";
+        color="#CBD5E1";
+        style=rounded;
+
+        a1 [label="Straight Jump Query", fillcolor="#F1F5F9"];
+        a2 [label="Visit Cells Sequentially", fillcolor="#FEF3C7"];
+        a3 [label="Check Goal and Forced Neighbors", fillcolor="#FEF3C7"];
+        a4 [label="Return Jump Point / No Result", fillcolor="#F1F5F9"];
+
+        a1 -> a2 -> a3 -> a4;
+        a3 -> a2 [label="Continue scanning"];
+    }
+
+    subgraph cluster_indexed {
+
+        label="Indexed-JPS";
+        color="#059669";
+        style=rounded;
+
+        b1 [label="Binary Costmap", fillcolor="#F1F5F9"];
+        b2 [label="Reuse / Rebuild Directional Index", fillcolor="#D1FAE5"];
+        b3 [label="Straight Jump Query", fillcolor="#F1F5F9"];
+        b4 [label="O(1) Index Lookup + Goal Check", fillcolor="#D1FAE5"];
+        b5 [label="Return Jump Point / No Result", fillcolor="#F1F5F9"];
+
+        b1 -> b2;
+        b3 -> b4 -> b5;
+
+        b2 -> b4 [label="4 directions"];
+    }
+
+    {rank=same; a1; b3;}
+    {rank=same; a4; b5;}
+}

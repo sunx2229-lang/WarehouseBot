@@ -1,0 +1,155 @@
+
+digraph WarehouseBot {
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.35,
+        nodesep=0.45,
+        ranksep=0.55,
+        fontname="DejaVu Sans",
+        label="WarehouseBot | ROS 2 Software Architecture",
+        fontsize=22,
+        labelloc=t
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="DejaVu Sans",
+        fontsize=11,
+        color="#94A3B8",
+        margin="0.22,0.15"
+    ];
+
+    edge [
+        color="#64748B",
+        fontname="DejaVu Sans",
+        fontsize=9,
+        arrowsize=0.7
+    ];
+
+    dashboard [
+        label="Delivery Dashboard\nPython / Tkinter",
+        fillcolor="#DBEAFE"
+    ];
+
+    manager [
+        label="Delivery Manager\nFSM / FIFO / Recovery",
+        fillcolor="#DBEAFE"
+    ];
+
+    navigator [
+        label="Nav2 BT Navigator",
+        fillcolor="#E2E8F0"
+    ];
+
+    planner [
+        label="Indexed-JPS\nCustom Global Planner",
+        fillcolor="#D1FAE5",
+        color="#059669",
+        penwidth=2
+    ];
+
+    costmap [
+        label="Global Costmap\nBinary Map / Index Cache",
+        fillcolor="#D1FAE5"
+    ];
+
+    dwb [
+        label="DWB Local Controller",
+        fillcolor="#E2E8F0"
+    ];
+
+    smoother [
+        label="Velocity Smoother",
+        fillcolor="#E2E8F0"
+    ];
+
+    control [
+        label="Differential Drive Controller\nC++17 / Watchdog",
+        fillcolor="#DBEAFE"
+    ];
+
+    gazebo [
+        label="Gazebo Fortress\nURDF / Robot Physics",
+        fillcolor="#F1F5F9"
+    ];
+
+    lidar [
+        label="LiDAR",
+        fillcolor="#FEF3C7"
+    ];
+
+    wheel [
+        label="Wheel Odometry",
+        fillcolor="#FEF3C7"
+    ];
+
+    imu [
+        label="IMU Processing",
+        fillcolor="#FEF3C7"
+    ];
+
+    ekf [
+        label="EKF Localization",
+        fillcolor="#EDE9FE"
+    ];
+
+    amcl [
+        label="AMCL",
+        fillcolor="#EDE9FE"
+    ];
+
+    map [
+        label="Map Server\nSaved SLAM Map",
+        fillcolor="#EDE9FE"
+    ];
+
+    dashboard -> manager [
+        dir=both,
+        label="Tasks / Status"
+    ];
+
+    manager -> navigator [
+        dir=both,
+        label="NavigateToPose"
+    ];
+
+    navigator -> planner;
+    navigator -> dwb;
+    costmap -> planner;
+
+    planner -> dwb [
+        label="Global Path"
+    ];
+
+    dwb -> smoother;
+    smoother -> control [
+        label="/cmd_vel"
+    ];
+
+    control -> gazebo [
+        label="Wheel Commands"
+    ];
+
+    gazebo -> lidar;
+    gazebo -> wheel;
+    gazebo -> imu;
+
+    wheel -> ekf;
+    imu -> ekf;
+
+    lidar -> amcl;
+    lidar -> costmap;
+    lidar -> dwb [label="Local Costmap"];
+
+    map -> amcl;
+    map -> costmap;
+
+    ekf -> amcl [label="Odometry TF"];
+    ekf -> dwb [label="/odom"];
+    amcl -> costmap [label="Localization TF"];
+
+    {rank=same; lidar; wheel; imu;}
+}
