@@ -1,0 +1,11 @@
+[QUEUE] 0
+[STATE] IDLE
+[PASS] T03: System ready
+[QUEUE] 1
+[QUEUE] 0
+[STATE] GO_PICKUP
+[STATE] CANCELING
+[STATE] FAILED
+[PASS] T09: Navigation timeout
+Timeout and stop: 3.681 s
+========== REGRESSION PASS ==========

@@ -1,0 +1,11 @@
+========== FINAL PERFORMANCE ==========
+Correctness: 100/100 PASS
+Reachable: 100/100
+A* median: 0.027613 ms
+Original-JPS median: 0.047017 ms
+Indexed-JPS median: 0.014482 ms
+Speedup vs A*: 2.063x
+Speedup vs JPS: 3.279x
+Expanded reduction: 99.02%
+Search saving: 3.442046 ms
+=======================================
