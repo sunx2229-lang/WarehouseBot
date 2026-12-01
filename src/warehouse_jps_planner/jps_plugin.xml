@@ -1,0 +1,12 @@
+<library path="warehouse_jps_planner">
+    <class
+        name="warehouse_jps_planner/JpsPlanner"
+        type="warehouse_jps_planner::JpsPlanner"
+        base_class_type="nav2_core::GlobalPlanner">
+
+        <description>
+            WarehouseBot global path planner.
+        </description>
+
+    </class>
+</library>

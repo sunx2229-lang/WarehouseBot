@@ -1,4 +1,5 @@
-
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
 from pathlib import Path
 
 from launch import LaunchDescription
@@ -51,7 +52,7 @@ def generate_launch_description():
         ),
         launch_arguments={
             'map': str(map_path),
-            'params_file': str(params_path),
+            'params_file': LaunchConfiguration('nav2_params_file'),
             'use_sim_time': 'true',
             'autostart': 'true',
             'slam': 'False',
@@ -70,6 +71,12 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+
+        DeclareLaunchArgument(
+            'nav2_params_file',
+            default_value=str(params_path),
+            description='Navigation configuration file'
+        ),
 
         SetEnvironmentVariable(
             'ROS_DOMAIN_ID', '0'
