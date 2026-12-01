@@ -15,7 +15,7 @@
   <depend>nav_msgs</depend>
   <depend>nav2_core</depend>
   <depend>nav2_costmap_2d</depend>
-  <depend>nav2_navfn_planner</depend>
+  <!-- <depend>nav2_navfn_planner</depend> -->
   <depend>tf2_ros</depend>
   <depend>pluginlib</depend>
 
