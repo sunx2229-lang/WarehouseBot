@@ -1,0 +1,24 @@
+delivery_station_demo:
+  ros__parameters:
+
+    use_sim_time: true
+
+    station_names:
+      - pickup_a
+      - dropoff_b
+      - home
+      - charging
+
+    stations:
+      pickup_a: [3.0, 0.0, 0.0]
+      dropoff_b: [-3.0, 0.0, 3.1415926]
+      home: [0.0, 0.0, 0.0]
+      charging: [0.0, -2.8, -1.5707963]
+
+    pickup_station: "pickup_a"
+    dropoff_station: "dropoff_b"
+
+    loading_time: 3.0
+    unloading_time: 3.0
+
+    return_home: true
