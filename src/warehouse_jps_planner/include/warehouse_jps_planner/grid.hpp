@@ -23,6 +23,16 @@ struct Point
 class Grid
 {
 public:
+    int width() const
+    {
+        return width_;
+    }
+
+    int height() const
+    {
+        return height_;
+    }
+
     Grid(int width, int height)
         : width_(width), height_(height)
     {
