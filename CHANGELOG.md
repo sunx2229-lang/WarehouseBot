@@ -1,6 +1,6 @@
 # Changelog
 
-## v2.0.0 — Unreleased
+## v2.0.0 — 2026-12-02
 
 - Add warehouse delivery task management.
 - Add FIFO scheduling and station management.
